@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anushka ✨</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    font-family:"Poppins","Segoe UI",sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    color:#f5f5f5;
+}
+
+/* Candle glow */
+@keyframes candleGlow{
+    0%{box-shadow:0 0 30px rgba(212,175,55,.35)}
+    50%{box-shadow:0 0 60px rgba(212,175,55,.6)}
+    100%{box-shadow:0 0 30px rgba(212,175,55,.35)}
+}
+
+/* Card */
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    padding:32px;
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,0.15);
+    width:360px;
+    z-index:2;
+    animation:candleGlow 3s infinite ease-in-out;
+}
+
+h1{
+    color:#d4af37;
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+
+/* GIF */
+.gif{
+    width:130px;
+    margin:12px auto;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+/* Text */
+p{
+    color:#eee;
+    font-size:15.5px;
+    line-height:1.7;
+    white-space:pre-line;
+}
+
+/* Cursor */
+.cursor::after{
+    content:"|";
+    animation:blink 1s infinite;
+    margin-left:2px;
+    color:#d4af37;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* Buttons */
+.buttons{margin-top:20px}
+
+button{
+    padding:12px 28px;
+    font-size:15px;
+    margin:8px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:500;
+}
+
+/* YES */
+#yes{
+    background:linear-gradient(135deg,#d4af37,#f5d76e);
+    color:#000;
+    box-shadow:0 10px 30px rgba(212,175,55,.5);
+}
+#yes:hover{transform:scale(1.08)}
+
+/* NO */
+#no{
+    background:rgba(255,255,255,.25);
+    color:#fff;
+    position:relative;
+}
+
+/* Angry reaction */
+.angry-wrap{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    display:none;
+    z-index:3;
+    text-align:center;
+}
+.angry-wrap img{width:120px}
+.angry-text{
+    color:#f5d76e;
+    font-weight:700;
+    margin-top:6px;
+}
+
+/* Signature animation */
+.signature{
+    font-family:"Brush Script MT",cursive;
+    font-size:28px;
+    color:#f5d76e;
+    margin-top:20px;
+    white-space:nowrap;
+    overflow:hidden;
+    border-right:2px solid #f5d76e;
+    width:0;
+    animation:write 4s steps(30,end) forwards, blink 1s infinite;
+}
+@keyframes write{
+    to{width:100%}
+}
+
+/* Heart rain */
+@keyframes fall{
+    to{transform:translateY(110vh);opacity:0}
+}
+.heart{
+    position:fixed;
+    top:-20px;
+    font-size:16px;
+    animation:fall 7s linear;
+    opacity:.6;
+    z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Anushka ✨</h1>
+
+    <img class="gif"
+     src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif"
+     alt="couple gif">
+
+    <p id="text" class="cursor">
+I won’t make this long…
+
+But I want you to know this —
+
+Talking to you makes my ordinary days feel special.
+Your presence brings a smile I don’t even try to hide.
+
+So today, with all honesty in my heart…
+
+Will you be my Valentine? 💌
+    </p>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">Yes 💛</button>
+        <button id="no" onmouseover="shrinkAndMove()">No 🙈</button>
+    </div>
+</div>
+
+<!-- Angry reaction -->
+<div id="angryWrap" class="angry-wrap">
+    <img src="https://media.giphy.com/media/l0HlNQ03J5JxX6lva/giphy.gif">
+    <div class="angry-text">AYEEE 😤</div>
+</div>
+
+<!-- Sounds -->
+<audio id="angrySound" src="https://www.myinstants.com/media/sounds/cartoon-angry.mp3" preload="auto"></audio>
+<audio id="pianoSound" src="https://www.bensound.com/bensound-music/bensound-love.mp3" preload="auto"></audio>
+
+<script>
+/* Typing */
+document.addEventListener("DOMContentLoaded",()=>{
+const msg=`I won’t make this long…
+
+But I want you to know this —
+
+Talking to you makes my ordinary days feel special.
+Your presence brings a smile I don’t even try to hide.
+
+So today, with all honesty in my heart…
+
+Will you be my Valentine? 💌`;
+const el=document.getElementById("text");
+let i=0; el.textContent="";
+(function type(){
+ if(i<msg.length){el.textContent+=msg.charAt(i++);setTimeout(type,35);}
+})();
+});
+
+/* NO logic */
+let s=1, noCount=0;
+function shrinkAndMove(){
+ const b=document.getElementById("no");
+ const angry=document.getElementById("angryWrap");
+ const sound=document.getElementById("angrySound");
+
+ noCount++;
+ if(noCount===1) b.textContent="Are you sure? 😏";
+ else if(noCount>=2) b.textContent="Last chance 😌";
+
+ s=Math.max(.3,s-.1);
+ b.style.transform=`scale(${s})`;
+ b.style.position="absolute";
+ b.style.left=Math.random()*80+"vw";
+ b.style.top=Math.random()*80+"vh";
+
+ angry.style.display="block";
+ sound.currentTime=0; sound.play();
+ setTimeout(()=>angry.style.display="none",1200);
+}
+
+/* YES */
+function yesClicked(){
+ const piano=document.getElementById("pianoSound");
+ piano.volume=0.4;
+ piano.play();
+
+ confetti({particleCount:250,spread:120,origin:{y:.6}});
+ document.body.innerHTML=`
+ <div style="text-align:center;color:#f5d76e">
+   <h1>💖 She Said Yes 💖</h1>
+   <p style="font-size:18px;color:#fff">
+     Thank you, Anushka ✨<br><br>
+     This moment means more to me than words can say.
+   </p>
+   <div class="signature">Anushka ❤️ Kartik</div>
+ </div>`;
+}
+
+/* Heart rain */
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💛";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},1100);
+</script>
+
+</body>
+</html>
